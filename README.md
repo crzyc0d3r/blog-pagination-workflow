@@ -27,20 +27,7 @@ The response includes `items`, `page`, `page_size`, `total` and `next_page`. Fol
 
 ## How the replay works
 
-```mermaid
-flowchart LR
-    P[Plan from baseline] --> B[Diff and five builder tests]
-    B --> R[Review with sixteen more cases]
-    B --> H[Local HTTP server]
-    R --> H
-    H --> A[Paginated records]
-    P --> S[(Session)]
-    B --> S
-    R --> S
-    S --> C{Checks pass and sources match?}
-    C -->|Yes| V[Verified]
-    C -->|No| F[Run again after edits]
-```
+![The replay compares the original 23 posts with pages of 10, 10 and 3, runs five builder tests and the full 21-test review, then checks the results against the current sources and diff.](docs/architecture.svg)
 
 The offline replay uses a prepared implementation and tests. It measures the original response, computes a real unified diff and runs both suites. It makes no model calls and reports no provider costs. Inspect `run/change.diff` and `run/session.json` for the ticket, source hashes, stage results and individual test names. Use `--out other-folder` on both workflow commands to keep separate runs.
 
