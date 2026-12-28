@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 960 884" width="960" height="884" role="img" aria-labelledby="title description">
+  <title id="title">How the pagination replay verifies GET /posts</title>
+  <desc id="description">The baseline returns 23 posts at once. Following next_page returns posts 1 through 10, 11 through 20 and 21 through 23 in order. The replay compares before.py with posts.py, runs five HTTP tests and then reruns them with sixteen review cases. The check requires both passing results and matching source hashes and diff.</desc>
+  <defs>
+    <style>
+      text { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; text-anchor: middle; fill: #f1f5fc; }
+      .heading { font-size: 29px; font-weight: 700; letter-spacing: -.6px; }
+      .label { font-size: 24px; font-weight: 650; letter-spacing: -.3px; }
+      .detail { font-size: 20px; fill: #c0cfe2; }
+      .route { font-size: 19px; font-weight: 600; }
+      .mint { fill: #57e0cb; }
+      .blue { fill: #8eb5ff; }
+      .orange { fill: #ffad79; }
+      .dark { fill: #10213a; }
+      .terminal { fill: #dae8fa; }
+      .paper { fill: #203249; stroke: #849db9; stroke-width: 2; }
+      .green-panel { fill: #103633; stroke: #347d74; stroke-width: 1.5; }
+      .blue-panel { fill: #192e50; stroke: #466a9d; stroke-width: 1.5; }
+      .wire { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+      .alert { fill: none; stroke: #ffad79; stroke-width: 3; stroke-dasharray: 8 8; stroke-linecap: round; }
+    </style>
+    <g id="post">
+      <rect x="-16" y="-19" width="32" height="38" rx="5" stroke-width="1.6"/>
+      <path d="M-9-10H3M-9-2H9M-9 5H6M-9 12H0" fill="none" stroke-width="2.6" stroke-linecap="round"/>
+    </g>
+    <rect id="empty" x="-16" y="-19" width="32" height="38" rx="5" fill="none" stroke-width="1.5" stroke-dasharray="4 4" opacity=".28"/>
+    <g id="test">
+      <circle r="14" fill-opacity=".12" stroke-width="1.7"/>
+      <path class="wire" d="M-6 0l4 4 8-9"/>
+    </g>
+  </defs>
+  <rect x="1" y="1" width="958" height="882" rx="24" fill="#101b2a" stroke="#304157" stroke-width="2"/>
+  <rect class="terminal" x="234" y="24" width="492" height="60" rx="30"/>
+  <g transform="translate(278 54)" class="wire" stroke="#0f9b8b">
+    <path d="M-15-14H5M-15-5h29M-15 4H9M-15 13H0"/>
+  </g>
+  <text x="504" y="62" class="label dark">GET /posts returned all 23 posts</text>
+  <path class="wire" d="M480 85v20" stroke="#c1d4ea"/>
+  <path d="M473 102h14l-7 12z" fill="#c1d4ea"/>
+  <text x="480" y="148" class="heading">Follow next_page in publication order</text>
+
+  <g transform="translate(176 0)">
+    <text class="label mint" y="193">Page 1</text>
+    <text class="detail" y="221">IDs 1–10</text>
+    <g stroke="#57e0cb" fill="#174943">
+      <use xlink:href="#post" x="-84" y="257"/>
+      <use xlink:href="#post" x="-42" y="257"/>
+      <use xlink:href="#post" x="0" y="257"/>
+      <use xlink:href="#post" x="42" y="257"/>
+      <use xlink:href="#post" x="84" y="257"/>
+      <use xlink:href="#post" x="-84" y="303"/>
+      <use xlink:href="#post" x="-42" y="303"/>
+      <use xlink:href="#post" x="0" y="303"/>
+      <use xlink:href="#post" x="42" y="303"/>
+      <use xlink:href="#post" x="84" y="303"/>
+    </g>
+    <text class="route mint" y="358">Next page 2</text>
+  </g>
+  <g transform="translate(480 0)">
+    <text class="label blue" y="193">Page 2</text>
+    <text class="detail" y="221">IDs 11–20</text>
+    <g stroke="#8eb5ff" fill="#24467b">
+      <use xlink:href="#post" x="-84" y="257"/>
+      <use xlink:href="#post" x="-42" y="257"/>
+      <use xlink:href="#post" x="0" y="257"/>
+      <use xlink:href="#post" x="42" y="257"/>
+      <use xlink:href="#post" x="84" y="257"/>
+      <use xlink:href="#post" x="-84" y="303"/>
+      <use xlink:href="#post" x="-42" y="303"/>
+      <use xlink:href="#post" x="0" y="303"/>
+      <use xlink:href="#post" x="42" y="303"/>
+      <use xlink:href="#post" x="84" y="303"/>
+    </g>
+    <text class="route blue" y="358">Next page 3</text>
+  </g>
+  <g transform="translate(784 0)">
+    <text class="label " y="193">Page 3</text>
+    <text class="detail" y="221">IDs 21–23</text>
+    <g stroke="#c1d4ea" fill="#253951">
+      <use xlink:href="#post" x="-84" y="257"/>
+      <use xlink:href="#post" x="-42" y="257"/>
+      <use xlink:href="#post" x="0" y="257"/>
+      <use xlink:href="#empty" x="42" y="257"/>
+      <use xlink:href="#empty" x="84" y="257"/>
+      <use xlink:href="#empty" x="-84" y="303"/>
+      <use xlink:href="#empty" x="-42" y="303"/>
+      <use xlink:href="#empty" x="0" y="303"/>
+      <use xlink:href="#empty" x="42" y="303"/>
+      <use xlink:href="#empty" x="84" y="303"/>
+    </g>
+    <text class="route " y="358">End of feed</text>
+  </g>
+  <g class="wire">
+    <path d="M302 280h46" stroke="#57e0cb"/>
+    <path d="M606 280h46" stroke="#8eb5ff"/>
+  </g>
+  <path d="M345 273v14l12-7z" fill="#57e0cb"/>
+  <path d="M649 273v14l12-7z" fill="#8eb5ff"/>
+
+  <rect class="paper" x="194" y="389" width="572" height="74" rx="16"/>
+  <g transform="translate(253 425)" class="wire">
+    <path stroke="#8eb5ff" d="M-28-11h12m13 0h34"/>
+    <path stroke="#57e0cb" d="M-28 10h12m-6-6v12m19-6h26"/>
+  </g>
+  <text class="label" x="524" y="418">Compare before.py and posts.py</text>
+  <text class="detail" x="524" y="446">Save the change as a unified diff.</text>
+  <path class="wire" d="M392 464v5q0 15-15 15H263q-21 0-21 21" stroke="#57e0cb"/>
+  <path d="M235 501h14l-7 12z" fill="#57e0cb"/>
+
+  <text class="heading mint" x="242" y="546">Build · 5 HTTP tests</text>
+  <text class="detail" x="242" y="578">Check pages 1–4 and page zero.</text>
+  <g transform="translate(242 618)" stroke="#57e0cb" fill="#57e0cb">
+    <use xlink:href="#test" x="-96"/>
+    <use xlink:href="#test" x="-48"/>
+    <use xlink:href="#test" x="0"/>
+    <use xlink:href="#test" x="48"/>
+    <use xlink:href="#test" x="96"/>
+  </g>
+  <path class="wire" d="M411 600h124" stroke="#8eb5ff"/>
+  <path d="M532 593v14l12-7z" fill="#8eb5ff"/>
+  <text class="route blue" x="478" y="586">Pass</text>
+
+  <text class="heading blue" x="716" y="546">Review · 21 HTTP tests</text>
+  <text class="detail" x="716" y="578">Repeat the five and add 16 cases.</text>
+  <g transform="translate(716 618)" stroke-width="1.4">
+    <g fill="#57e0cb" stroke="#57e0cb">
+      <rect x="-152" y="-12" width="9" height="24" rx="3"/>
+      <rect x="-138" y="-12" width="9" height="24" rx="3"/>
+      <rect x="-124" y="-12" width="9" height="24" rx="3"/>
+      <rect x="-110" y="-12" width="9" height="24" rx="3"/>
+      <rect x="-96" y="-12" width="9" height="24" rx="3"/>
+    </g>
+    <g fill="#8eb5ff" stroke="#8eb5ff">
+      <rect x="-67" y="-12" width="9" height="24" rx="3"/>
+      <rect x="-53" y="-12" width="9" height="24" rx="3"/>
+      <rect x="-39" y="-12" width="9" height="24" rx="3"/>
+      <rect x="-25" y="-12" width="9" height="24" rx="3"/>
+      <rect x="-11" y="-12" width="9" height="24" rx="3"/>
+      <rect x="3" y="-12" width="9" height="24" rx="3"/>
+      <rect x="17" y="-12" width="9" height="24" rx="3"/>
+      <rect x="31" y="-12" width="9" height="24" rx="3"/>
+      <rect x="45" y="-12" width="9" height="24" rx="3"/>
+      <rect x="59" y="-12" width="9" height="24" rx="3"/>
+      <rect x="73" y="-12" width="9" height="24" rx="3"/>
+      <rect x="87" y="-12" width="9" height="24" rx="3"/>
+      <rect x="101" y="-12" width="9" height="24" rx="3"/>
+      <rect x="115" y="-12" width="9" height="24" rx="3"/>
+      <rect x="129" y="-12" width="9" height="24" rx="3"/>
+      <rect x="143" y="-12" width="9" height="24" rx="3"/>
+    </g>
+  </g>
+
+  <path class="wire" d="M716 651v44q0 19-19 19H682" stroke="#8eb5ff"/>
+  <path d="M685 707v14l-12-7z" fill="#8eb5ff"/>
+  <text class="route blue" x="788" y="679">Session log</text>
+  <rect class="paper" x="289" y="670" width="382" height="88" rx="16"/>
+  <text x="480" y="705" class="label">Does the evidence match?</text>
+  <text x="480" y="736" class="detail">Both suites, source hashes and diff</text>
+
+  <path class="alert" d="M388 759v10q0 16-16 16H217q-18 0-18 18"/>
+  <path d="M192 801h14l-7 12z" fill="#ffad79"/>
+  <text x="132" y="793" class="route orange">No</text>
+  <text x="199" y="850" class="label orange">Fix and rerun the replay</text>
+  <path class="wire" stroke="#c1d4ea" d="M572 759v10q0 16 16 16H702q18 0 18 18"/>
+  <path d="M713 801h14l-7 12z" fill="#c1d4ea"/>
+  <text x="784" y="793" class="route">Yes</text>
+  <rect class="terminal" x="538" y="817" width="364" height="48" rx="24"/>
+  <path class="wire" stroke="#148374" d="M572 841l7 7 14-16"/>
+  <text x="741" y="849" class="label dark">Current revision verified</text>
+</svg>
